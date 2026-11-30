@@ -50,7 +50,18 @@ public class Fecha {
 
     // Otros métodos
     public String mostrarConFormato() {
-        return "Fecha del examen: " + dia + "/" + mes + "/" + año;
+        String diaFormateado = dia + "";
+        String mesFormateado = mes + "";
+        String añoFormateado = año + "";
+
+        if (dia < 10) {
+            diaFormateado = "0" + dia;
+        }
+        if (mes < 10) {
+            mesFormateado = "0" + mes;
+        }
+
+        return diaFormateado + "/" + mesFormateado + "/" + añoFormateado;
     }
 
     @Override

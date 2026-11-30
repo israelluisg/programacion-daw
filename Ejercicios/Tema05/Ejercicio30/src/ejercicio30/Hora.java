@@ -39,7 +39,17 @@ public class Hora {
 
     // Otros métodos
     public String mostrarConFormato() {
-        return "Hora del examen: " + hora + ":" + minuto;
+        String horaFormateado = hora + "";
+        String minutoFormateado = minuto + "";
+
+        if (hora < 10) {
+            horaFormateado = "0" + hora;
+        }
+        if (minuto < 10) {
+            minutoFormateado = "0" + minuto;
+        }
+
+        return horaFormateado + ":" + minutoFormateado;
     }
 
     @Override

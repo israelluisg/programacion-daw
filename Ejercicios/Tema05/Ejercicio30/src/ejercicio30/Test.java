@@ -30,7 +30,6 @@ public class Test {
     
     public static int pedirFechaYHora(String frase, int rango1, int rango2) {
         int fecha;
-        boolean validarRango;
         
         System.out.print("Introduzca " + frase + " del examen: ");
         

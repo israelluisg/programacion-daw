@@ -81,7 +81,7 @@ public class Examen {
     public String toString() {
         return "Asignatura: " + nombre
                 + "\nAula: " + aula
-                + fecha.mostrarConFormato()
-                + hora.mostrarConFormato();
+                + "\nFecha del examen: " + fecha.mostrarConFormato()
+                + "\nHora del examen: " + hora.mostrarConFormato();
     }
 }
