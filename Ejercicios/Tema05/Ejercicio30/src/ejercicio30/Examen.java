@@ -92,7 +92,6 @@ public class Examen {
         return numeroExamen;
     }
 
-
     /**
      * Método que establece el nombre de la asignatura.
      *
