@@ -13,12 +13,12 @@ import java.util.Scanner;
 public class Ejercicio22 {
 
     // Variables globales
-    static float precioCompra = 0.0f;
-    static boolean compra = true;
+    static double importeTotalCompra = 0.0;
+    static boolean seguirComprando = true;
 
     // CONSTANTES
-    final static String SI = "si";
-    final static String NO = "no";
+    static final String SI = "si";
+    static final String NO = "no";
 
     /**
      * Método que solicita y valida un número entero mayor que 0.
@@ -79,8 +79,9 @@ public class Ejercicio22 {
      * Método que solicita las unidades, comprueba el stock y realiza la compra.
      *
      * @param producto producto elegido.
+     * @return true si la compra es correcta, false si no.
      */
-    public static void pedirUnidades(Producto producto) {
+    public static boolean pedirUnidades(Producto producto) {
         int unidadesCompra;
         int stock = producto.getStock();
 
@@ -91,11 +92,13 @@ public class Ejercicio22 {
 
         if (producto.verificarStock(unidadesCompra)) {
             producto.reducirStock(unidadesCompra);
-            precioCompra += producto.getPrecio() * unidadesCompra;
+            importeTotalCompra += producto.getPrecio() * unidadesCompra;
             System.out.println("Venta realizada con éxito.");
+            return true;
         } else {
             System.out.println("Lo sentimos, solo tenemos disponibles "
                     + stock + " unidades.");
+            return false;
         }
     }
 
@@ -104,16 +107,16 @@ public class Ejercicio22 {
      * comprado algún producto.
      */
     public static void finalizarCompra() {
-        if (precioCompra > 0) {
+        if (importeTotalCompra > 0) {
             System.out.println("El total de su compra asciende a "
-                    + precioCompra + " €");
+                    + importeTotalCompra + " €");
             System.out.println("Muchas gracias. Vuelva cuando quiera.");
         } else {
             System.out.println("Cerrando programa...");
         }
-        compra = false;
+        seguirComprando = false;
     }
-
+    
     /**
      * Método que muestra el menú de productos y gestiona las opciones hasta
      * que finaliza la compra.
@@ -128,7 +131,7 @@ public class Ejercicio22 {
         System.out.println("-- Bienvenido a mi tienda de mascotas --");
 
         do {
-            System.out.println("Pulse 1 para comprar " + producto1.getNombre()
+            System.out.println("\nPulse 1 para comprar " + producto1.getNombre()
                     + " cuyo precio es de " + producto1.getPrecio()
                     + " euros y el stock es de " + producto1.getStock() + " unidades.");
 
@@ -149,9 +152,9 @@ public class Ejercicio22 {
                 case 2 -> mostrarMenuCompra(producto2);
                 case 3 -> mostrarMenuCompra(producto3);
                 case 4 -> finalizarCompra();
-                default -> System.out.print("Error, introduzca una opción válida.");
+                default -> System.out.println("Error, introduzca una opción válida.");
             }
-        } while (compra);
+        } while (seguirComprando);
     }
 
     /**
@@ -161,13 +164,14 @@ public class Ejercicio22 {
      * @param producto producto elegido.
      */
     public static void mostrarMenuCompra(Producto producto) {
-        pedirUnidades(producto);
+        
+        if (pedirUnidades(producto)) {
+            System.out.println("¿Desea comprar otro producto? (si/no)");
 
-        System.out.println("¿Desea comprar otro producto? (si/no)");
-
-        switch (pedirRespuesta()) {
-            case SI -> {}
-            case NO -> finalizarCompra();
+            switch (pedirRespuesta()) {
+                case SI -> {}
+                case NO -> finalizarCompra();
+            }
         }
     }
 
@@ -175,9 +179,9 @@ public class Ejercicio22 {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        Producto producto1 = new Producto("Pienso para perros", 15.50f, 20);
-        Producto producto2 = new Producto("Collar para gatos", 8.95f, 10);
-        Producto producto3 = new Producto("Juguete para perros", 5.50f, 15);
+        Producto producto1 = new Producto("Pienso para perros", 15.50, 20);
+        Producto producto2 = new Producto("Collar para gatos", 8.95, 10);
+        Producto producto3 = new Producto("Juguete para perros", 5.50, 15);
 
         mostrarMenuProductos(producto1, producto2, producto3);
     }

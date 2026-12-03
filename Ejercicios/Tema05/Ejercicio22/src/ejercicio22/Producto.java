@@ -10,7 +10,7 @@ public class Producto {
 
     // Atributos
     private String nombre;
-    private float precio;
+    private double precio;
     private int stock;
 
     /**
@@ -18,7 +18,7 @@ public class Producto {
      */
     public Producto() {
         nombre = "";
-        precio = 0.0f;
+        precio = 0.0;
         stock = 0;
     }
 
@@ -29,7 +29,7 @@ public class Producto {
      * @param precio precio inicial del producto.
      * @param stock stock inicial del producto.
      */
-    public Producto(String nombre, float precio, int stock) {
+    public Producto(String nombre, double precio, int stock) {
         this.nombre = nombre;
         this.precio = precio;
         this.stock = stock;
@@ -51,7 +51,7 @@ public class Producto {
      *
      * @return precio actual.
      */
-    public float getPrecio() {
+    public double getPrecio() {
         return precio;
     }
 
@@ -78,7 +78,7 @@ public class Producto {
      *
      * @param precio nuevo precio del producto.
      */
-    public void setPrecio(float precio) {
+    public void setPrecio(double precio) {
         this.precio = precio;
     }
 
