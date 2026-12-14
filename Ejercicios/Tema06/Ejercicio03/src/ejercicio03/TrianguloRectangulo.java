@@ -2,77 +2,78 @@ package ejercicio03;
 
 /**
  *
+ * Clase que representa un triángulo rectángulo y permite calcular su
+ * hipotenusa, su perímetro y determinar su tipo.
+ *
  * @author israel
  */
-public final class TrianguloRectangulo extends FiguraGeometrica {
-    // Atributos
-    private double base;
-    private double altura;
-    
+public final class TrianguloRectangulo extends Triangulo {
+
+    /**
+     * Constructor sin parámetros.
+     */
     public TrianguloRectangulo() {
         super();
-        base = 0.0;
-        altura = 0.0;
     }
 
+    /**
+     * Constructor con parámetros.
+     *
+     * @param color color de la figura.
+     * @param base base del triángulo en centímetros.
+     * @param altura altura del triángulo en centímetros.
+     */
     public TrianguloRectangulo(String color, double base, double altura) {
-        super(color);
-        this.base = base;
-        this.altura = altura;
-    }
-    
-    // Getters y Setters
-
-    public double getBase() {
-        return base;
+        super(color, base, altura);
     }
 
-    public double getAltura() {
-        return altura;
-    }    
-    
-    public void setBase(double base) {
-        this.base = base;
-    }
-
-    public void setAltura(double altura) {
-        this.altura = altura;
-    }
-    
     // Otros métodos
-    
+    /**
+     * Método que calcula la hipotenusa del triángulo rectángulo.
+     *
+     * @return hipotenusa en centímetros.
+     */
     public double calcularHipotenusa() {
-        return Math.sqrt(Math.pow(base, 2) + Math.pow(altura, 2));
+        return Math.sqrt(Math.pow(getBase(), 2) + Math.pow(getAltura(), 2));
     }
-    
+
+    /**
+     * Método que determina el tipo de triángulo según la longitud de sus lados.
+     * Un triángulo rectángulo válido no puede ser equilátero.
+     *
+     * @return cadena con el tipo de triángulo.
+     */
     public String comprobarTrianguloRectangulo() {
         double hipotenusa = calcularHipotenusa();
-        
-        if (base == altura) {
-            if (base == hipotenusa) {
-                return "Equilatero";
+
+        if (getBase() == getAltura()) {
+            if (getBase() == hipotenusa) {
+                return "Equilátero";
             } else {
-                return "Isóceles"; 
+                return "Isósceles";
             }
         } else {
             return "Escaleno";
         }
     }
-    
-    @Override
-    public double calcularArea() {
-        return (base * altura) / 2;
-    }
-    
+
+    /**
+     * Método que calcula el perímetro del triángulo rectángulo.
+     *
+     * @return perímetro en centímetros.
+     */
     @Override
     public double calcularPerimetro() {
-        return base + altura + calcularHipotenusa();
+        return getBase() + getAltura() + calcularHipotenusa();
     }
-    
+
+    /**
+     * Método que devuelve los datos del triángulo rectángulo.
+     *
+     * @return cadena con el color, la base y la altura del triángulo.
+     */
     @Override
     public String toString() {
-        return super.toString() 
-                + "\nBase: " + base + "cm"
-                + "\nAltura: " + altura + "cm";
+        return super.toString();
     }
 }

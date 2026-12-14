@@ -10,7 +10,7 @@ package ejercicio02;
 public class Test {
 
     /**
-     * @param args Argumentos de la línea de comandos.
+     * @param args the command line arguments
      */
     public static void main(String[] args) {
         

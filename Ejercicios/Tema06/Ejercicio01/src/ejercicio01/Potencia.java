@@ -22,10 +22,10 @@ public class Potencia extends Calculadora {
     /**
      * Constructor con parámetros.
      *
-     * @param exponente exponente de la operación.
      * @param numero número de la calculadora.
+     * @param exponente exponente de la operación.
      */
-    public Potencia(int exponente, int numero) {
+    public Potencia(int numero, int exponente) {
         super(numero);
         this.exponente = exponente;
     }

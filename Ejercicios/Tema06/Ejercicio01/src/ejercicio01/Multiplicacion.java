@@ -23,10 +23,10 @@ public class Multiplicacion extends Calculadora {
     /**
      * Constructor con parámetros.
      *
-     * @param multiplicador multiplicador de la operación.
      * @param numero número de la calculadora.
+     * @param multiplicador multiplicador de la operación.
      */
-    public Multiplicacion(int multiplicador, int numero) {
+    public Multiplicacion(int numero, int multiplicador) {
         super(numero);
         this.multiplicador = multiplicador;
     }

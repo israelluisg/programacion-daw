@@ -2,91 +2,48 @@ package ejercicio04;
 
 /**
  *
+ * Clase abstracta que representa un cánido con alimentación carnívora.
+ *
  * @author israel
  */
-public final class Canido extends Animal {
+public abstract class Canido extends Animal {
 
-    // Atributos
-    private String sonido;
-    private String alimentacion;
-    private String habitat;
-    private String nombreCientifico;
-
+    /**
+     * Constructor sin parámetros.
+     */
     public Canido() {
-        sonido = "";
-        alimentacion = "";
-        habitat = "";
-        nombreCientifico = "";
+        super();
     }
 
-    public Canido(String nombre, int edad, double peso, String sonido, String alimentacion, String habitat, String nombreCientifico) {
+    /**
+     * Constructor con parámetros.
+     *
+     * @param nombre nombre del animal.
+     * @param edad edad del animal en años.
+     * @param peso peso del animal en kilogramos.
+     */
+    public Canido(String nombre, int edad, double peso) {
         super(nombre, edad, peso);
-        this.sonido = sonido;
-        this.alimentacion = alimentacion;
-        this.habitat = habitat;
-        this.nombreCientifico = nombreCientifico;
-    }
-
-    // Getters y Setters
-    public String getSonido() {
-        return sonido;
-    }
-
-    public String getAlimentacion() {
-        return alimentacion;
-    }
-
-    public String getHabitat() {
-        return habitat;
-    }
-
-    public String getNombreCientifico() {
-        return nombreCientifico;
-    }
-
-    public void setSonido(String sonido) {
-        this.sonido = sonido;
-    }
-
-    public void setAlimentacion(String alimentacion) {
-        this.alimentacion = alimentacion;
-    }
-
-    public void setHabitat(String habitat) {
-        this.habitat = habitat;
-    }
-
-    public void setNombreCientifico(String nombreCientifico) {
-        this.nombreCientifico = nombreCientifico;
     }
 
     // Otros métodos
-    @Override
-    public String obtenerSonido() {
-        return "El sonido del " + getNombre() + " es el " + sonido;
-    }
-    
+    /**
+     * Método que devuelve la alimentación del cánido.
+     *
+     * @return alimentación del cánido.
+     */
     @Override
     public String obtenerAlimentacion() {
-        return "La alimentación del " + getNombre() + " es " + alimentacion;
-    }
-    
-    @Override
-    public String obtenerHabitat() {
-        return "El hábitat del " + getNombre() + " es " + habitat;
-    }
-    
-    @Override
-    public String obtenerNombreCientifico() {
-        return "El nombre científico del " + getNombre() + " es " + nombreCientifico;
+        return "carnívora";
     }
 
+    /**
+     * Método que devuelve los datos y las características del cánido.
+     *
+     * @return cadena con los datos y las características del cánido.
+     */
     @Override
     public String toString() {
-        return "Sonido: " + sonido
-                + "\nAlimentacion: " + alimentacion
-                + "\nHabitat: " + habitat
-                + "\nNombre científico: " + nombreCientifico;
+        return super.toString();
     }
-
 }

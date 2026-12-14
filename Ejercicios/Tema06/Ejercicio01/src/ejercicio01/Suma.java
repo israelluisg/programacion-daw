@@ -22,10 +22,10 @@ public class Suma extends Calculadora {
     /**
      * Constructor con parámetros.
      *
-     * @param sumando sumando de la operación.
      * @param numero número de la calculadora.
+     * @param sumando sumando de la operación.
      */
-    public Suma(int sumando, int numero) {
+    public Suma(int numero, int sumando) {
         super(numero);
         this.sumando = sumando;
     }
