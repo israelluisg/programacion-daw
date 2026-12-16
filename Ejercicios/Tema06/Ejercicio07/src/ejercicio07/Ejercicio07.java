@@ -1,10 +1,10 @@
-package ejercicio06;
+package ejercicio07;
 
 /**
  *
  * @author alumno
  */
-public class Ejercicio06 {
+public class Ejercicio07 {
 
     /**
      * @param args the command line arguments

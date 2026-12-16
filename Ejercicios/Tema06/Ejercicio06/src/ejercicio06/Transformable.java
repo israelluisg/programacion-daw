@@ -13,5 +13,5 @@ public interface Transformable {
     
     public String obtenerCadenaMasLarga();
     
-    public boolean buscarCadena();
+    public boolean buscarCadena(String cadena);
 }

@@ -57,7 +57,7 @@ public class Libro implements Transformable {
     
     @Override
     public String obtenerIniciales() {
-        return "" + titulo.charAt(1) + autor.charAt(1) + genero.charAt(1);
+        return "" + titulo.charAt(0) + autor.charAt(0) + genero.charAt(0);
     }
     
     @Override
@@ -73,10 +73,30 @@ public class Libro implements Transformable {
     }
     
     @Override
-    public String obtenerCadenaMasLarga();
+    public String obtenerCadenaMasLarga() {
+        int longitudTitulo = titulo.length();
+        int longitudAutor = autor.length();
+        int longitudGenero = genero.length();
+        
+        if (longitudTitulo >= longitudAutor && longitudTitulo >= longitudGenero) {
+            return titulo;
+        } else if (longitudAutor >= longitudTitulo && longitudAutor >= longitudGenero) {
+            return autor;
+        } else {
+            return genero;
+        }
+    }
     
     @Override
-    public boolean buscarCadena();
+    public boolean buscarCadena(String cadena) {
+        int longitudTitulo = titulo.length();
+        int longitudAutor = autor.length();
+        int longitudGenero = genero.length();
+        int logitudCadena = cadena.length();
+        
+        return logitudCadena == longitudTitulo || logitudCadena == longitudAutor
+                || logitudCadena == longitudGenero;
+    }
     
     @Override
     public String toString() {
